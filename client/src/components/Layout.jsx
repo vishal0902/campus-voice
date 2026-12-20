@@ -1,8 +1,17 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
 import ToastContainer from './ToastContainer.jsx';
 
 export default function Layout({ children }) {
+  const { pathname } = useLocation();
+
+  // Scroll back to the top whenever the user navigates to a new page
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Navbar />

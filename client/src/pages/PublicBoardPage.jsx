@@ -109,8 +109,8 @@ export default function PublicBoardPage() {
 
       {/* Filters toolbar */}
       <div className="card p-4 sm:p-5">
-        <div className="grid gap-3 md:grid-cols-12">
-          <form onSubmit={handleSearchSubmit} className="flex gap-2 md:col-span-5">
+        <div className="grid gap-3 lg:grid-cols-12">
+          <form onSubmit={handleSearchSubmit} className="flex gap-2 lg:col-span-5">
             <label htmlFor="board-search" className="sr-only">
               Search complaints
             </label>
@@ -127,66 +127,68 @@ export default function PublicBoardPage() {
             </button>
           </form>
 
-          <div className="md:col-span-3">
-            <label htmlFor="board-category" className="sr-only">
-              Category
-            </label>
-            <select
-              id="board-category"
-              value={category}
-              onChange={(e) => {
-                setCategory(e.target.value);
-                setPage(1);
-              }}
-              className="input-field"
-            >
-              <option value="all">All Categories</option>
-              {PUBLIC_CATEGORIES.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <div className="grid gap-3 sm:grid-cols-3 lg:col-span-7">
+            <div>
+              <label htmlFor="board-category" className="sr-only">
+                Category
+              </label>
+              <select
+                id="board-category"
+                value={category}
+                onChange={(e) => {
+                  setCategory(e.target.value);
+                  setPage(1);
+                }}
+                className="input-field"
+              >
+                <option value="all">All Categories</option>
+                {PUBLIC_CATEGORIES.map((c) => (
+                  <option key={c.value} value={c.value}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className="md:col-span-2">
-            <label htmlFor="board-status" className="sr-only">
-              Status
-            </label>
-            <select
-              id="board-status"
-              value={status}
-              onChange={(e) => {
-                setStatus(e.target.value);
-                setPage(1);
-              }}
-              className="input-field"
-            >
-              <option value="all">All Statuses</option>
-              {STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </div>
+            <div>
+              <label htmlFor="board-status" className="sr-only">
+                Status
+              </label>
+              <select
+                id="board-status"
+                value={status}
+                onChange={(e) => {
+                  setStatus(e.target.value);
+                  setPage(1);
+                }}
+                className="input-field"
+              >
+                <option value="all">All Statuses</option>
+                {STATUSES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className="md:col-span-2">
-            <label htmlFor="board-sort" className="sr-only">
-              Sort by
-            </label>
-            <select
-              id="board-sort"
-              value={sort}
-              onChange={(e) => {
-                setSort(e.target.value);
-                setPage(1);
-              }}
-              className="input-field"
-            >
-              <option value="recent">Most Recent</option>
-              <option value="top">Top Upvoted</option>
-            </select>
+            <div>
+              <label htmlFor="board-sort" className="sr-only">
+                Sort by
+              </label>
+              <select
+                id="board-sort"
+                value={sort}
+                onChange={(e) => {
+                  setSort(e.target.value);
+                  setPage(1);
+                }}
+                className="input-field"
+              >
+                <option value="recent">Most Recent</option>
+                <option value="top">Top Upvoted</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
