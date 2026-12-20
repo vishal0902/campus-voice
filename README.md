@@ -32,36 +32,7 @@ This web application solves that with plain, explainable rule-based logic:
 
 ---
 
-## 3. MongoDB Atlas Setup (Step-by-Step)
-
-This project uses **MongoDB Atlas** only (no Docker and no local MongoDB installation).
-
-1. **Create a free account and cluster**
-   - Go to https://www.mongodb.com/atlas and sign up / sign in.
-   - Click **Create** -> select the **M0 Free** shared tier -> choose a nearby region -> click **Create Deployment**.
-2. **Create a database user**
-   - In the left menu, open **Database Access** -> **Add New Database User**.
-   - Choose **Password** authentication. Enter a username and a strong password (avoid special characters like `@`, `#`, `/` in the password, or URL-encode them).
-   - Give the role **Read and write to any database** -> **Add User**.
-3. **Configure Network Access**
-   - Open **Network Access** -> **Add IP Address**.
-   - Click **Add Current IP Address** (recommended).
-   - *Only for a temporary college demo on changing Wi-Fi*, you may temporarily add `0.0.0.0/0` (allow access from anywhere). **Warning:** Remove `0.0.0.0/0` after your demo because it exposes your cluster endpoint to the internet.
-4. **Copy the connection string**
-   - Open **Database** -> click **Connect** on your cluster -> **Drivers** (Node.js).
-   - Copy the `mongodb+srv://...` connection string.
-   - Replace `<username>` and `<password>` with your database user credentials and add `/grievance_system` before the `?`, like:
-     ```env
-     MONGO_URI=mongodb+srv://demoUser:yourPassword@cluster0.abcde.mongodb.net/grievance_system?retryWrites=true&w=majority
-     ```
-5. **Create `server/.env`**
-   - Copy `server/.env.example` to `server/.env`.
-   - Paste your real `MONGO_URI` and replace `JWT_SECRET` and `TOKEN_SECRET` with long random strings.
-   - Never commit `server/.env` to Git (it is already listed in `.gitignore`).
-
----
-
-## 4. Environment Variables
+## 3. Environment Variables
 
 ### `server/.env` (from `server/.env.example`)
 
@@ -82,7 +53,7 @@ This project uses **MongoDB Atlas** only (no Docker and no local MongoDB install
 
 ---
 
-## 5. Setup & Run Commands
+## 4. Setup & Run Commands
 
 From the project root:
 
@@ -107,7 +78,7 @@ Other helpful scripts:
 
 ---
 
-## 6. Demo Credentials
+## 5. Demo Credentials
 
 Created by `npm run seed`:
 
@@ -128,7 +99,7 @@ Both admins have identical permissions.
 
 ---
 
-## 7. Architecture Overview
+## 6. Architecture Overview
 
 ```text
 React + Vite Client (http://localhost:5173)
@@ -157,7 +128,7 @@ MongoDB Atlas (grievance_system database)
 
 ---
 
-## 8. Anonymity Design & Honest Limitations
+## 7. Anonymity Design & Honest Limitations
 
 ### How Anonymity Works
 1. **Verification proves membership only:** `EligibleStudent` stores only `enrollmentHash = HMAC-SHA256(enrollmentNumber, TOKEN_SECRET)`. Plain enrollment numbers are never saved or logged.
@@ -174,7 +145,7 @@ MongoDB Atlas (grievance_system database)
 
 ---
 
-## 9. REST API Reference
+## 8. REST API Reference
 
 Base prefix: `/api`
 
@@ -203,7 +174,7 @@ All validation and server errors return consistent JSON: `{ message, errors? }`.
 
 ---
 
-## 10. Folder Structure
+## 9. Folder Structure
 
 ```text
 f:\CampusVoice\
@@ -244,7 +215,7 @@ f:\CampusVoice\
 
 ---
 
-## 11. Assumptions
+## 10. Assumptions
 
 - The repository files are placed directly inside the workspace root (`f:\CampusVoice\`) so `npm install`, `npm run seed`, and `npm run dev` run immediately from the root folder.
 - All administrators share equal permissions; the `department` field on an admin profile is informational.
@@ -255,7 +226,7 @@ f:\CampusVoice\
 
 ---
 
-## 12. Known Limitations & Future Scope
+## 11. Known Limitations & Future Scope
 
 Current scope is intentionally small for an MCA mini project. Planned future enhancements (not implemented in this version):
 - College email OTP verification during student verification
@@ -263,37 +234,3 @@ Current scope is intentionally small for an MCA mini project. Planned future enh
 - Evidence attachments / image upload with safe cloud storage
 - Feedback ratings after a complaint is marked Resolved
 - Request rate limiting to reduce spam on public endpoints
-
----
-
-## 13. Likely Viva Questions & Short Answers
-
-1. **How is student anonymity guaranteed in this system?**  
-   By separating verification from submission. `EligibleStudent` stores only an HMAC hash of the enrollment number, `Complaint` stores no `anonId`, IP, email, or name, and the tracking ID is randomly generated.
-
-2. **Why did you use HMAC-SHA256 instead of plain SHA-256?**  
-   Enrollment numbers follow a predictable pattern (like `2500530140001`). A plain SHA-256 hash can be brute-forced using a dictionary of roll numbers. HMAC adds a secret server key (`TOKEN_SECRET`), preventing offline guessing without the secret.
-
-3. **Why does the `anonId` append `:anon` before hashing?**  
-   Using a different input (`enrollmentNumber + ':anon'`) ensures the `anonId` stored in `Vote` and the JWT cannot be directly compared to `enrollmentHash` in `EligibleStudent`.
-
-4. **Why does every complaint have two identifiers (`trackingId` and `_id`)?**  
-   The public `_id` lets anyone browse and upvote complaints on the Public Board. The secret `trackingId` (`GRV-XXXXXXXX`) is shown only to the submitter so others cannot guess which public card belongs to them or track private harassment reports.
-
-5. **How do you prevent a student from upvoting the same complaint twice?**  
-   The `Vote` collection stores `{ complaintId, anonId }` with a MongoDB **unique compound index**. Trying to vote again toggles the existing vote off instead of incrementing the counter twice.
-
-6. **How are fake or spam complaints handled in a mini project without login history?**  
-   Only verified college members in `EligibleStudent` can obtain the JWT required to submit complaints. Admins can also mark invalid or out-of-scope complaints as `Rejected` with a mandatory reason shown in the public timeline.
-
-7. **Why did you choose MongoDB Atlas instead of MySQL or local MongoDB?**  
-   Complaints contain nested `statusHistory` arrays that map cleanly to MongoDB documents with Mongoose. Atlas provides a free cloud M0 cluster with zero local installation or Docker setup, making demos portable.
-
-8. **How is the complaint status workflow enforced?**  
-   Strictly on the server inside `server/src/utils/statusFlow.js`. `PATCH /api/admin/complaints/:id` checks an allowed transition map (`Submitted → Under Review → In Progress → Resolved`, or `Rejected` from open states with a required reason). Backward moves return HTTP 400.
-
-9. **How do you prevent harassment reports from leaking publicly?**  
-   On creation (`POST /api/complaints`), `isPublic` is automatically set to `false` when `category === 'harassment'`. Public board queries, public detail lookups, and upvote endpoints all filter strictly by `{ isPublic: true }`.
-
-10. **What security measures are implemented?**  
-    CORS restricted to `CLIENT_URL`, `express-mongo-sanitize` against NoSQL injection, `express-validator` on every route, `bcryptjs` password hashing for admins, expiring JWTs, exclusion of `passwordHash` and `trackingId` from public responses, and a central error handler that hides stack traces in production and never logs request bodies or IPs.
