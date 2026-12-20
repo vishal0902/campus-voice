@@ -187,11 +187,10 @@ export default function AdminComplaintDetailPage() {
                 {responses.map((resp) => (
                   <div
                     key={resp._id}
-                    className={`rounded-lg border p-4 ${
-                      resp.isPublic
-                        ? 'border-teal-200 bg-teal-50/50'
-                        : 'border-amber-200 bg-amber-50/70'
-                    }`}
+                    className={`rounded-lg border p-4 ${resp.isPublic
+                      ? 'border-teal-200 bg-teal-50/50'
+                      : 'border-amber-200 bg-amber-50/70'
+                      }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-semibold text-navy-900">
@@ -201,11 +200,10 @@ export default function AdminComplaintDetailPage() {
                         )}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 font-semibold ${
-                          resp.isPublic
-                            ? 'bg-teal-100 text-teal-800'
-                            : 'bg-amber-200 text-amber-900'
-                        }`}
+                        className={`rounded-full px-2 py-0.5 font-semibold ${resp.isPublic
+                          ? 'bg-teal-100 text-teal-800'
+                          : 'bg-amber-200 text-amber-900'
+                          }`}
                       >
                         {resp.isPublic ? 'Public Reply' : 'Internal Note'}
                       </span>
@@ -377,7 +375,7 @@ export default function AdminComplaintDetailPage() {
             <ol className="mt-4 space-y-4 border-l-2 border-teal-200 pl-4">
               {complaint.statusHistory.map((entry, idx) => (
                 <li key={`${entry.status}-${idx}`} className="relative">
-                  <span className="absolute -left-[23px] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-teal-600" />
+                  <span className="absolute -left-[22px] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-teal-600" />
                   <p className="text-xs font-semibold text-navy-900">{entry.status}</p>
                   <p className="text-[11px] text-slate-500">{formatDateTime(entry.at)}</p>
                   {entry.note && <p className="mt-1 text-xs text-slate-600">{entry.note}</p>}
