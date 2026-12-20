@@ -1,4 +1,4 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import { connectDB } from './config/db.js';
@@ -9,8 +9,6 @@ import Vote from './models/Vote.js';
 import Response from './models/Response.js';
 import { hashEnrollmentNumber, createAnonId } from './utils/token.js';
 import { generateTrackingId } from './utils/trackingId.js';
-
-dotenv.config();
 
 const DEMO_ADMINS = [
   {
