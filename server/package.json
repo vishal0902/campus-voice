@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Backend API for Anonymous Grievance and Feedback System",
+  "description": "Backend API for CampusVoice - Anonymous Grievance and Feedback System",
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",

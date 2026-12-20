@@ -98,7 +98,6 @@ export default function VerifyPage() {
                 <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-navy-800">2500530140001</code>{' '}
                 to{' '}
                 <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-navy-800">2500530140030</code>).
-                Production systems would verify using a college email OTP.
               </p>
             </div>
 

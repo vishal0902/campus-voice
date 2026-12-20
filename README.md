@@ -1,4 +1,4 @@
-# Anonymous Grievance and Feedback System
+# CampusVoice - Anonymous Grievance and Feedback System
 
 An MCA mini project that allows college students to submit grievances and feedback anonymously, track complaint status using a secret tracking ID, upvote common campus issues on a public board, and lets administrators manage and analyze complaints using Chart.js dashboards.
 

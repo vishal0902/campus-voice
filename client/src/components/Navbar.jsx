@@ -45,8 +45,8 @@ export default function Navbar() {
             </svg>
           </div>
           <div className="leading-tight">
-            <p className="text-sm font-bold tracking-tight sm:text-base">Anonymous Grievance</p>
-            <p className="text-[11px] text-teal-200">&amp; Feedback System</p>
+            <p className="text-sm font-bold tracking-tight sm:text-base">CampusVoice</p>
+            <p className="text-[11px] text-teal-200">Anonymous Grievance &amp; Feedback System</p>
           </div>
         </Link>
 

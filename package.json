@@ -2,7 +2,7 @@
   "name": "grievance-system",
   "version": "1.0.0",
   "private": true,
-  "description": "Anonymous Grievance and Feedback System - MCA Mini Project",
+  "description": "CampusVoice - Anonymous Grievance and Feedback System - MCA Mini Project",
   "workspaces": [
     "server",
     "client"
